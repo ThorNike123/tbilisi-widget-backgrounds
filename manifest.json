@@ -1,0 +1,54 @@
+{
+  "name": "Tbilisi Weather widget backgrounds — Metekhi",
+  "notes": "Static backgrounds for the Tbilisi weather widget. Pick a time of day from sunrise/sunset and a weather group from the WMO weather code (Open-Meteo 'weather_code'), then use the combined image — or the background plus its weather layer.",
+
+  "image": {
+    "width": 1170,
+    "height": 1791,
+    "points": [390, 597],
+    "fit": "cover, anchored to the top",
+    "visibleTopFraction": 0.46,
+    "note": "The widget's white panel covers roughly the bottom 54%. Sky, sun/moon and landmarks are in the top 46%."
+  },
+
+  "files": {
+    "combined": "combined/{time}-{weather}.jpg",
+    "background": "backgrounds/{time}.jpg",
+    "layer": "weather-layers/{time}-{weather}.png"
+  },
+
+  "times_note": "Minutes relative to today's sunrise / sunset (local time). Checked in order; 'night' is everything else.",
+  "times": [
+    { "id": "morning", "from": ["sunrise", -60], "to": ["sunrise", 180] },
+    { "id": "day",     "from": ["sunrise", 180], "to": ["sunset", -90] },
+    { "id": "evening", "from": ["sunset", -90],  "to": ["sunset", 60] },
+    { "id": "night" }
+  ],
+  "defaultSunrise": "07:30",
+  "defaultSunset": "18:00",
+
+  "weather_note": "WMO weather codes (as used by Open-Meteo). Anything not listed falls back to 'cloudy'.",
+  "weatherCodes": {
+    "sunny":        [0, 1, 2],
+    "cloudy":       [3, 45, 48],
+    "rain":         [51, 53, 55, 61, 63, 65, 80, 81, 82],
+    "sleet":        [56, 57, 66, 67],
+    "snow":         [71, 73, 75, 77, 85, 86],
+    "thunderstorm": [95, 96, 99]
+  },
+  "weatherWords_note": "If only a text condition is available, the first matching group wins (checked in this order).",
+  "weatherWords": [
+    ["thunderstorm", ["thunder", "storm", "lightning"]],
+    ["sleet", ["sleet", "freezing", "rain and snow", "rain/snow", "wintry"]],
+    ["snow", ["snow", "flurr", "blizzard"]],
+    ["rain", ["rain", "drizzle", "shower"]],
+    ["sunny", ["partly", "clear", "sunny", "fair"]],
+    ["cloudy", ["overcast", "mostly cloudy", "cloud", "fog", "mist", "haze"]]
+  ],
+
+  "list": {
+    "times": ["morning", "day", "evening", "night"],
+    "weathers": ["sunny", "cloudy", "rain", "thunderstorm", "snow", "sleet"],
+    "night_sunny": "At night 'sunny' shows the moon and stars."
+  }
+}
